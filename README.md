@@ -6,13 +6,13 @@ En enkel nettside i ren HTML, CSS og JavaScript. Ingen installasjon eller bygges
 
 | Fil | Hva den er |
 |---|---|
-| `assets/config.js` | **Innstillingene.** Navn, kontakt, priser, kursdatoer og bestillingslenker. Det er stort sett bare denne du trenger å endre. |
+| `config.js` | **Innstillingene.** Navn, kontakt, priser, kursdatoer og bestillingslenker. Det er stort sett bare denne du trenger å endre. |
 | `index.html` | Forsiden |
 | `kurs.html` | Alle kursdatoer med søk og filter på landsdel |
 | `bedrift.html` | Bedriftskurs med tilbudsforespørsel på e-post |
 | `kursgaranti.html`, `vilkar.html`, `personvern.html` | Utkast til juridiske sider – må gjennomgås før lansering |
-| `assets/style.css` | Farger og utseende (fargene står øverst i filen) |
-| `assets/app.js` | Skriptet som fyller inn navn, priser og datoer |
+| `style.css` | Farger og utseende (fargene står øverst i filen) |
+| `app.js` | Skriptet som fyller inn navn, priser og datoer |
 
 ## Publisere med GitHub og Vercel
 
@@ -23,11 +23,11 @@ En enkel nettside i ren HTML, CSS og JavaScript. Ingen installasjon eller bygges
 
 ## Bytte navn
 
-Åpne `assets/config.js` og endre `brand` og `company`. Navnet oppdateres i meny, titler og bunntekst på alle sider.
+Åpne `config.js` og endre `brand` og `company`. Navnet oppdateres i meny, titler og bunntekst på alle sider.
 
 ## Legge til kursdatoer
 
-I `assets/config.js`, under `courses`, legg til en linje per kurs:
+I `config.js`, under `courses`, legg til en linje per kurs:
 
 ```js
 { city: "Ålesund", region: "Vestlandet", date: "2027-05-08", start: "10:00", end: "16:00", venue: "Adresse", bookingUrl: "https://..." },

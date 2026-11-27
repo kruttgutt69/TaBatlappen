@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Båtførerkurs med prøve samme dag</title>
+<meta name="description" content="Dagskurs med instruktør og båtførerprøven samme dag. Finn kurs nær deg og bestill med Vipps eller kort.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/config.js" defer></script>
+<script src="/assets/app.js" defer></script>
+</head>
+<body data-title="">
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="site-header">
+<div class="wrap">
+<a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF8A3D" stroke-width="2" aria-hidden="true"><path d="M2 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M2 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M12 3v9M8 8l4-5 4 5"/></svg><span data-brand></span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="meny" aria-label="Meny">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+<nav class="site-nav" id="meny" aria-label="Hovedmeny">
+<a href="/kurs">Kursdatoer</a>
+<a href="/#priser">Priser</a>
+<a href="/#hvem">Trenger jeg bevis?</a>
+<a href="/#gavekort">Gavekort</a>
+<a href="/bedrift">Bedrift</a>
+<a href="/#faq">Spørsmål</a>
+<a class="btn btn-accent" href="/kurs">Meld deg på</a>
+</nav>
+</div>
+</header>
+<main id="innhold">
+
+<section class="hero">
+<div class="wrap">
+<div class="hero-text">
+<p class="eyebrow">Båtførerprøven på én dag</p>
+<h1>Ta båtlappen på én dag.</h1>
+<p class="lead">Et dagskurs med erfaren instruktør, der du øver på sjøkart, går gjennom pensum og avlegger båtførerprøven i samme lokale – i en by nær deg.</p>
+<div class="btn-row">
+<a class="btn btn-accent" href="/kurs">Se ledige datoer</a>
+<a class="btn btn-ghost" href="#priser">Har lest selv? Ta bare prøven</a>
+</div>
+</div>
+<div class="steps">
+<div class="step"><span class="step-num">01</span><div><strong>Gjennomgang av pensum</strong><p>Sjøveisregler, sjømerker, sikkerhet og værforhold.</p></div></div>
+<div class="step"><span class="step-num">02</span><div><strong>Kartøvelser</strong><p>Passer, linjal og sjøkart – vi låner deg utstyret.</p></div></div>
+<div class="step"><span class="step-num">03</span><div><strong>Prøven samme dag</strong><p>Du får vite resultatet før du går hjem.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="datoer">
+<div class="wrap">
+<h2>Finn et kurs nær deg</h2>
+<p class="lead muted">Søk etter by, eller velg landsdel.</p>
+<div data-courses data-limit="6">
+<div class="finder">
+<label class="sr-only" for="sok">Søk etter by</label>
+<input id="sok" type="search" placeholder="Søk etter by" data-search>
+</div>
+<div class="chips" data-regions role="group" aria-label="Velg landsdel"></div>
+<div class="dates" data-list></div>
+</div>
+<p class="more"><a class="btn btn-outline" href="/kurs">Se alle kursdatoer</a></p>
+</div>
+</section>
+
+<section class="section white" id="priser">
+<div class="wrap">
+<h2>Enkle priser, ingen overraskelser</h2>
+<p class="lead muted">Kursprisen dekker undervisning, kursmateriell og lån av navigasjonsutstyr.</p>
+<div class="grid-3">
+<div class="price-card">
+<h3>Kun prøven</h3>
+<div class="price" data-price="examOnly"></div>
+<p>For deg som har lest pensum på egen hånd og bare vil avlegge prøven.</p>
+<a class="btn btn-outline" href="/kurs" data-link="examOnlyUrl">Finn prøvedato</a>
+</div>
+<div class="price-card featured">
+<span class="badge">Anbefalt</span>
+<h3>Dagskurs med prøve</h3>
+<div class="price" data-price="course"></div>
+<p>Instruktør, kartøving og prøve på samme dag. Stryker du, får du nytt kurs uten kostnad.</p>
+<a class="btn btn-accent" href="/kurs">Velg kursdato</a>
+</div>
+<div class="price-card">
+<h3>Student</h3>
+<div class="price" data-price="student"></div>
+<p>Samme dagskurs, redusert pris mot gyldig studentbevis.</p>
+<a class="btn btn-outline" href="/kurs">Velg kursdato</a>
+</div>
+</div>
+<p class="note">Gebyret for selve båtførerprøven betales direkte til Båtførerregisteret og kommer i tillegg. Finner du et tilsvarende klasseromskurs billigere i samme by, matcher vi prisen.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap">
+<h2>Ekstra trygghet ved bestilling</h2>
+<p class="lead muted">Velg tillegg når du bestiller.</p>
+<div class="grid-3">
+<div class="box"><strong>Øvingspakke</strong><p>Ditt eget sjøkart, passer og linjal, så du kan øve hjemme før og etter kurset. <span data-price="practicePack"></span>.</p></div>
+<div class="box"><strong>Gebyrforsikring</strong><p>Dekker nytt prøvegebyr hvis du må ta prøven på nytt. <span data-price="feeInsurance"></span>.</p></div>
+<div class="box"><strong>Fri ombooking</strong><p>Bytt dato eller by én gang, helt frem til kursstart. <span data-price="flexible"></span>.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="gavekort" style="padding-top:0">
+<div class="wrap grid-3" style="grid-template-columns: repeat(auto-fit, minmax(320px, 1fr))">
+<div class="panel dark">
+<h2>Gi bort båtførerbeviset</h2>
+<p>Gavekortet gjelder ett dagskurs med prøve og varer i <span data-value="giftCardYears">3</span> år. Mottakeren velger selv by og dato – perfekt til konfirmanten eller den nye båteieren. Pris: <span data-price="giftCard"></span>.</p>
+<a class="btn btn-accent" href="mailto:" data-link="giftCardUrl">Kjøp gavekort</a>
+</div>
+<div class="panel light">
+<h2>Kurs for bedrifter og lag</h2>
+<p>Er dere <span data-value="businessMinPeople">10</span> eller flere? Vi kommer til dere med instruktør og utstyr, og sender faktura i etterkant. Fra <span data-price="business"></span> per deltaker.</p>
+<a class="btn btn-outline" href="/bedrift">Les mer og be om tilbud</a>
+</div>
+</div>
+</section>
+
+<section class="section white" id="hvem">
+<div class="wrap facts">
+<div>
+<h2>Trenger du båtførerbevis?</h2>
+<p class="muted" style="font-size:17px">Kravet gjelder deg som er født 1. januar 1980 eller senere. Beviset tas én gang og gjelder resten av livet.</p>
+<p class="source">Kilde: Sjøfartsdirektoratet</p>
+</div>
+<div class="fact-grid">
+<div class="fact"><b>Over 8 m</b><span>båtlengde krever bevis</span></div>
+<div class="fact"><b>Over 25 hk</b><span>motorkraft krever bevis</span></div>
+<div class="fact"><b>Fra 14 år</b><span>kan du ta prøven – beviset utstedes ved 16</span></div>
+<div class="fact"><b>Opptil 15 m</b><span>kan du føre med beviset</span></div>
+</div>
+</div>
+</section>
+
+<section class="section"><div class="wrap"><div class="review" data-review></div></div></section>
+
+<section class="section white" id="faq">
+<div class="wrap narrow faq">
+<h2>Ofte stilte spørsmål</h2>
+<details><summary>Hva er inkludert i kursprisen?</summary><p>Undervisning, kursmateriell og lån av sjøkart, passer og linjal. Prøvegebyret til Båtførerregisteret betales separat.</p></details>
+<details><summary>Må jeg gå på kurs for å ta båtførerprøven?</summary><p>Nei, kurs er frivillig. Har du lest pensum selv, kan du bestille bare prøven. Kurset gjør det likevel enklere å bestå, særlig kartoppgavene.</p></details>
+<details><summary>Hvordan foregår båtførerprøven?</summary><p>Prøven er en elektronisk flervalgsprøve som tas hos et godkjent testsenter. Den har blant annet kartoppgaver der du bruker sjøkart, passer og linjal. Du får vite resultatet samme dag.</p></details>
+<details><summary>Hvordan ser kursdagen ut?</summary><p>Vi går gjennom pensum, øver på kartoppgaver og avslutter med prøven i samme lokale. Husk gyldig legitimasjon med bilde.</p></details>
+<details><summary>Hva skjer hvis jeg ikke består?</summary><p>Da får du en gratis plass på et nytt kurs innen <span data-value="guaranteeMonths">12</span> måneder, i valgfri by. Nytt prøvegebyr kommer i tillegg med mindre du har kjøpt gebyrforsikring. Se <a href="/kursgaranti">kursgarantien</a>.</p></details>
+<details><summary>Hvem må ha båtførerbevis?</summary><p>Alle født 1. januar 1980 eller senere som skal føre fritidsbåt over 8 meter eller med motor over 25 hk. Beviset gjelder livet ut.</p></details>
+<details><summary>Hvor gammel må jeg være?</summary><p>Du kan ta prøven fra du er 14 år, men beviset utstedes først når du fyller 16. Foreldre kan bestille på vegne av barna sine.</p></details>
+<details><summary>Hvordan betaler jeg?</summary><p>Du betaler trygt med Vipps eller kort når du bestiller. Bedrifter kan få faktura.</p></details>
+<details><summary>Hvordan fungerer prismatch?</summary><p>Send oss lenke til et rimeligere, tilsvarende klasseromskurs i samme by før du bestiller, så justerer vi prisen. Skriv til <a data-email href="#"></a>.</p></details>
+<details><summary>Når får jeg beviset?</summary><p>Når du har bestått, laster du opp et passfoto hos Båtførerregisteret. Kortet sendes deretter i posten, vanligvis i løpet av noen uker.</p></details>
+</div>
+</section>
+
+<section class="section dark cta">
+<div class="wrap">
+<h2>Klar for sesongen?</h2>
+<p class="muted">Én dag, så er beviset i boks.</p>
+<a class="btn btn-accent" href="/kurs">Finn kursdato</a>
+</div>
+</section>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>© <span data-year></span> <span data-company></span> · Org.nr. <span data-orgnr></span> · <a data-email href="#"></a> <a data-phone href="#"></a></div>
+<div class="footer-links"><a href="/kursgaranti">Kursgaranti</a><a href="/vilkar">Salgsvilkår</a><a href="/personvern">Personvern og informasjonskapsler</a></div>
+</div>
+</footer>
+</body>
+</html>

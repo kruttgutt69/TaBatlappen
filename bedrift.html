@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedriftskurs</title>
+<meta name="description" content="Båtførerkurs og prøve hos dere – for bedrifter, lag og foreninger. Faktura i etterkant.">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/config.js" defer></script>
+<script src="/assets/app.js" defer></script>
+</head>
+<body data-title="Bedriftskurs">
+<a class="skip" href="#innhold">Hopp til innhold</a>
+<header class="site-header">
+<div class="wrap">
+<a class="logo" href="/"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF8A3D" stroke-width="2" aria-hidden="true"><path d="M2 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M2 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M12 3v9M8 8l4-5 4 5"/></svg><span data-brand></span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="meny" aria-label="Meny">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+</button>
+<nav class="site-nav" id="meny" aria-label="Hovedmeny">
+<a href="/kurs">Kursdatoer</a>
+<a href="/#priser">Priser</a>
+<a href="/#hvem">Trenger jeg bevis?</a>
+<a href="/#gavekort">Gavekort</a>
+<a href="/bedrift" aria-current="page">Bedrift</a>
+<a href="/#faq">Spørsmål</a>
+<a class="btn btn-accent" href="/kurs">Meld deg på</a>
+</nav>
+</div>
+</header>
+<main id="innhold">
+
+<section class="page-hero"><div class="wrap">
+<h1>Båtførerkurs for bedrifter og lag</h1>
+<p>Vi holder kurs og prøve hos dere – for ansatte, idrettslag, båtforeninger og skoleklasser.</p>
+</div></section>
+<section class="section"><div class="wrap">
+<div class="grid-3">
+<div class="box"><strong>Hos dere</strong><p>Vi kommer med instruktør og alt utstyr til lokalet deres.</p></div>
+<div class="box"><strong>Fra <span data-value="businessMinPeople">10</span> deltakere</strong><p>Pris fra <span data-price="business"></span> per deltaker.</p></div>
+<div class="box"><strong>Faktura</strong><p>Vi sender faktura til bedriften etter kurset, også som EHF.</p></div>
+</div>
+<div class="panel light" style="margin-top:28px">
+<h2>Be om tilbud</h2>
+<p class="muted">Send oss en e-post med antall deltakere, sted og ønsket tidspunkt, så svarer vi raskt med et tilbud.</p>
+<a class="btn btn-accent" id="tilbud" href="#">Send forespørsel på e-post</a>
+</div>
+</div></section>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var s = window.SITE || {};
+  var body = encodeURIComponent("Bedrift/lag:\nAntall deltakere:\nSted:\nØnsket tidspunkt:\nKontaktperson og telefon:\n");
+  document.getElementById("tilbud").href = "mailto:" + s.email + "?subject=" + encodeURIComponent("Forespørsel om bedriftskurs") + "&body=" + body;
+});
+</script>
+
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div>© <span data-year></span> <span data-company></span> · Org.nr. <span data-orgnr></span> · <a data-email href="#"></a> <a data-phone href="#"></a></div>
+<div class="footer-links"><a href="/kursgaranti">Kursgaranti</a><a href="/vilkar">Salgsvilkår</a><a href="/personvern">Personvern og informasjonskapsler</a></div>
+</div>
+</footer>
+</body>
+</html>

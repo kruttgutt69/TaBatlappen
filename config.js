@@ -1,0 +1,53 @@
+/* =============================================================
+   INNSTILLINGER – her endrer du nesten alt på nettsiden.
+   Lagre filen, last opp til GitHub, så oppdaterer Vercel siden.
+   ============================================================= */
+
+window.SITE = {
+  // ---- Navn og kontakt (bytt når du har bestemt deg) ----
+  brand: "Ta båtlappen",         // Vises i meny, titler og bunntekst
+  tagline: "båtførerkurs med prøve samme dag", // Vises i fanetittelen på forsiden
+  company: "Ta båtlappen",       // Firmanavn slik det står i Brønnøysund (f.eks. "Ta båtlappen AS")
+  orgnr: "000 000 000",
+  email: "post@example.no",
+  phone: "",                     // f.eks. "+47 400 00 000" (tomt = skjules)
+
+  // ---- Priser i kroner (null = vises som [PRIS]) ----
+  prices: {
+    course: null,        // Dagskurs med prøve
+    student: null,       // Dagskurs for studenter
+    examOnly: null,      // Kun prøven
+    practicePack: null,  // Øvingspakke (kart, passer, linjal)
+    feeInsurance: null,  // Gebyrforsikring
+    flexible: null,      // Fri ombooking
+    giftCard: null,      // Gavekort
+    business: null       // Bedriftskurs per deltaker, "fra"
+  },
+  businessMinPeople: 10,
+  giftCardYears: 3,
+  guaranteeMonths: 12,
+
+  // ---- Lenker til Checkin (lim inn når du har laget arrangementene) ----
+  giftCardUrl: "",       // Lenke til gavekort i Checkin
+  examOnlyUrl: "",       // Lenke til "kun prøven" i Checkin
+
+  // ---- Kursdatoer ----
+  // date: "ÅÅÅÅ-MM-DD". Passerte datoer skjules automatisk.
+  // date: "" = byen vises med "Dato kommer snart" og en "Meld interesse"-knapp.
+  // bookingUrl: lenken til akkurat dette kurset i Checkin.
+  //             Tom = knappen viser "Meld interesse" og åpner e-post.
+  // Legg inn ekte datoer når de er klare. Ikke publiser datoer som ikke er bekreftet.
+  courses: [
+    { city: "Oslo", region: "Østlandet", date: "", start: "10:00", end: "16:00", venue: "", bookingUrl: "" },
+    { city: "Fredrikstad", region: "Østlandet", date: "", start: "10:00", end: "16:00", venue: "", bookingUrl: "" },
+    { city: "Bergen", region: "Vestlandet", date: "", start: "10:00", end: "16:00", venue: "", bookingUrl: "" },
+    { city: "Stavanger", region: "Vestlandet", date: "", start: "10:00", end: "16:00", venue: "", bookingUrl: "" },
+    { city: "Kristiansand", region: "Sørlandet", date: "", start: "10:00", end: "16:00", venue: "", bookingUrl: "" },
+    { city: "Trondheim", region: "Trøndelag", date: "", start: "10:00", end: "16:00", venue: "", bookingUrl: "" },
+    { city: "Tromsø", region: "Nord-Norge", date: "", start: "10:00", end: "16:00", venue: "", bookingUrl: "" },
+    { city: "Bodø", region: "Nord-Norge", date: "", start: "10:00", end: "16:00", venue: "", bookingUrl: "" }
+  ],
+
+  // ---- Omtale (la stå tom til du har ekte omtaler) ----
+  review: { rating: "", count: "", quote: "", author: "" }
+};

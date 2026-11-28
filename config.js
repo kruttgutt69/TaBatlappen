@@ -14,9 +14,9 @@ window.SITE = {
 
   // ---- Priser i kroner (null = vises som [PRIS]) ----
   prices: {
-    course: null,        // Dagskurs med prøve
-    student: null,       // Dagskurs for studenter
-    examOnly: null,      // Kun prøven
+    course: 1999,        // Dagskurs med prøve
+    student: 1799,       // Dagskurs for studenter
+    examOnly: 699,       // Kun prøven
     practicePack: null,  // Øvingspakke (kart, passer, linjal)
     feeInsurance: null,  // Gebyrforsikring
     flexible: null,      // Fri ombooking

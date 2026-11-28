@@ -425,6 +425,23 @@
     });
   }
 
+  // ---- Pynt: klebrig meny og inntoning ----
+  function polish() {
+    var header = document.querySelector(".site-header");
+    function onScroll() { if (header) header.classList.toggle("scrolled", window.scrollY > 10); }
+    window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    if (!("IntersectionObserver" in window)) return;
+    var els = document.querySelectorAll(".section h2, .date-card, .price-card, .box, .panel, .fact, .faq details, .trust li");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { var t = en.target; t.classList.add("in"); io.unobserve(t); setTimeout(function () { t.classList.remove("reveal", "in"); t.style.transitionDelay = ""; }, 1100); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    els.forEach(function (el, i) {
+      el.classList.add("reveal");
+      el.style.transitionDelay = (i % 4) * 70 + "ms";
+      io.observe(el);
+    });
+  }
+
   // ---- Omtale ----
   function review() {
     var el = document.querySelector("[data-review]");
@@ -454,6 +471,7 @@
     review();
     menu();
     interestForm();
+    polish();
     giftForm();
     bookForm();
   });

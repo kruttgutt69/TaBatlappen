@@ -197,3 +197,51 @@ dialog.interest h2 { font-size: 26px; margin: 0 0 6px; }
 dialog.interest { max-height: calc(100vh - 32px); overflow-y: auto; }
 .small-link { font-size: 14px; color: var(--muted); align-self: center; margin-top: 4px; }
 .interest-form label[data-other][hidden], .interest-form [data-student][hidden] { display: none; }
+
+/* ---------- Pynt ---------- */
+/* Klebrig meny med glass-effekt */
+.site-header { position: sticky; top: 0; background: rgba(255,255,255,.88); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); transition: box-shadow .25s; }
+.site-header.scrolled { box-shadow: 0 6px 24px rgba(11,42,63,.10); }
+html { scroll-padding-top: 90px; }
+
+/* Bølgekant nederst i toppbildet */
+.hero-wave { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; height: 70px; fill: var(--bg); }
+
+/* Knapper */
+.btn { transition: transform .15s ease, box-shadow .2s ease, background .2s; }
+.btn-accent { box-shadow: 0 6px 18px rgba(255,138,61,.35); }
+.btn:hover { transform: translateY(-2px); }
+.btn-accent:hover { box-shadow: 0 10px 24px rgba(255,138,61,.45); }
+.btn:active { transform: translateY(0); }
+
+/* Kort som løfter seg */
+.date-card, .price-card, .box, .fact, .step, .panel { transition: transform .2s ease, box-shadow .25s ease; }
+.date-card:hover, .price-card:hover, .box:hover, .fact:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(11,42,63,.12); }
+.price-card.featured { box-shadow: 0 18px 44px rgba(255,138,61,.22); }
+@media (min-width: 900px) { .price-card.featured { transform: scale(1.04); } .price-card.featured:hover { transform: scale(1.04) translateY(-4px); } }
+.date-card { border-color: #D6E7F2; }
+.box { border: 1px solid #D6E7F2; }
+
+/* Tillitslinje */
+.trust { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; color: #2E4A5E; font-weight: 600; font-size: 15px; }
+.trust li { display: flex; align-items: center; gap: 8px; }
+.trust svg { width: 22px; height: 22px; fill: none; stroke: var(--accent-ink); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; background: #fff; border-radius: 50%; padding: 4px; box-sizing: content-box; box-shadow: 0 2px 8px rgba(11,42,63,.08); }
+
+/* Overskrifter med liten aksentstrek */
+.section h2::after { content: ""; display: block; width: 48px; height: 4px; border-radius: 4px; background: var(--accent); margin-top: 14px; }
+.cta h2::after, .panel h2::after, .faq h2::after, dialog h2::after { display: none; }
+.faq h2 { margin-bottom: 18px; }
+
+/* Rolig inntoning når man scroller */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.hero-text > * { animation: rise .8s ease both; }
+.hero-text > *:nth-child(2) { animation-delay: .08s; }
+.hero-text > *:nth-child(3) { animation-delay: .16s; }
+.hero-text > *:nth-child(4) { animation-delay: .24s; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}

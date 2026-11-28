@@ -15,6 +15,9 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--navy); background: var(--bg); line-height: 1.55; }
+/* Bølgemønster på lyse seksjoner */
+.section:not(.white):not(.dark) { background: var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='28'%3E%3Cpath d='M0 14 q15 -9 30 0 t30 0 t30 0 t30 0' fill='none' stroke='%230B2A3F' stroke-opacity='.045' stroke-width='2'/%3E%3C/svg%3E"); }
+.section.white { background: linear-gradient(180deg, #fff 0%, #F7FAFC 100%); }
 img { max-width: 100%; }
 a { color: var(--navy); }
 a:hover { color: var(--accent-ink); }
@@ -61,17 +64,27 @@ h2 { font-size: clamp(28px, 4vw, 38px); margin: 0 0 10px; }
 }
 
 /* Hero */
-.hero { background: var(--navy); color: #fff; padding: 64px 0 96px; }
+.hero { position: relative; color: #fff; padding: 110px 0 200px; background: #0B2A3F url(/hero.svg) 70% 80% / cover no-repeat; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,42,63,.94) 0%, rgba(11,42,63,.78) 38%, rgba(11,42,63,.15) 68%, rgba(11,42,63,0) 100%); }
+.hero .wrap { position: relative; }
 .hero .wrap { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
 .hero-text { flex: 999 1 520px; min-width: 0; }
 .eyebrow { margin: 0 0 14px; color: var(--accent); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; }
 .hero h1 { margin: 0 0 20px; font-size: clamp(36px, 5.5vw, 56px); }
 .hero p.lead { color: var(--on-dark); font-size: 19px; max-width: 560px; }
-.steps { flex: 1 1 320px; background: var(--navy-2); border-radius: 18px; padding: 28px; display: flex; flex-direction: column; gap: 18px; }
-.step { display: flex; gap: 14px; }
-.step-num { font-family: var(--head); font-weight: 700; color: var(--accent); font-size: 22px; }
-.step p { margin: 2px 0 0; color: #B9CCDA; font-size: 15px; }
-.page-hero { background: var(--navy); color: #fff; padding: 56px 0; }
+.steps-strip { position: relative; margin-top: -90px; z-index: 1; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+.step { display: flex; gap: 14px; background: #fff; border-radius: 16px; padding: 24px; box-shadow: 0 12px 32px rgba(7, 29, 44, .14); }
+.step-num { font-family: var(--head); font-weight: 700; color: var(--accent-ink); font-size: 22px; }
+.step p { margin: 2px 0 0; color: var(--muted); font-size: 15px; }
+@media (max-width: 860px) {
+  .hero { padding: 56px 0 250px; background-size: auto 430px; background-position: 80% bottom; }
+  .hero::before { background: linear-gradient(180deg, rgba(11,42,63,.6) 0%, rgba(11,42,63,.3) 55%, rgba(11,42,63,0) 75%); }
+  .steps-strip { margin-top: -70px; }
+}
+.page-hero { position: relative; background: #0B2A3F url(/hero.svg) 70% 75% / cover no-repeat; color: #fff; padding: 72px 0; }
+.page-hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,42,63,.95) 0%, rgba(11,42,63,.8) 45%, rgba(11,42,63,.3) 100%); }
+.page-hero .wrap { position: relative; }
 .page-hero h1 { margin: 0 0 10px; font-size: clamp(32px, 5vw, 48px); }
 .page-hero p { margin: 0; color: var(--on-dark); font-size: 18px; max-width: 640px; }
 
@@ -140,7 +153,10 @@ h2 { font-size: clamp(28px, 4vw, 38px); margin: 0 0 10px; }
 .draft { background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 10px; padding: 14px 18px; margin-bottom: 28px; }
 
 /* Bunn */
-.cta { text-align: center; }
+.cta { text-align: center; position: relative; padding: 120px 0; background: #0B2A3F url(/hero.svg) 70% 85% / cover no-repeat !important; }
+.cta::before { content: ""; position: absolute; inset: 0; background: rgba(11,42,63,.55); }
+.cta .wrap { position: relative; }
+.cta h2 { font-size: clamp(32px, 5vw, 48px); }
 .cta p { margin: 0 0 28px; font-size: 18px; }
 .site-footer { background: var(--navy-3); color: #9FB6C7; padding: 40px 0; font-size: 14px; }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between; }

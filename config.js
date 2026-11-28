@@ -7,9 +7,9 @@ window.SITE = {
   // ---- Navn og kontakt (bytt når du har bestemt deg) ----
   brand: "Ta båtlappen",         // Vises i meny, titler og bunntekst
   tagline: "båtførerkurs med prøve samme dag", // Vises i fanetittelen på forsiden
-  company: "Ta båtlappen",       // Firmanavn slik det står i Brønnøysund (f.eks. "Ta båtlappen AS")
-  orgnr: "000 000 000",
-  email: "post@example.no",
+  company: "TaBåtlappen",       // Firmanavn slik det står i Brønnøysund (f.eks. "Ta båtlappen AS")
+  orgnr: "",                     // Tomt = skjules. Fyll inn når firmaet er registrert
+  email: "edvardsandersen@gmail.com",
   phone: "",                     // f.eks. "+47 400 00 000" (tomt = skjules)
 
   // ---- Priser i kroner (null = vises som [PRIS]) ----

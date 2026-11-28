@@ -41,6 +41,7 @@
     document.querySelectorAll("[data-brand]").forEach(function (el) { el.textContent = S.brand || ""; });
     document.querySelectorAll("[data-company]").forEach(function (el) { el.textContent = S.company || ""; });
     document.querySelectorAll("[data-orgnr]").forEach(function (el) { el.textContent = S.orgnr || ""; });
+    document.querySelectorAll("[data-orgnr-wrap]").forEach(function (el) { if (!S.orgnr) el.style.display = "none"; });
     document.querySelectorAll("[data-email]").forEach(function (el) {
       el.textContent = S.email || "";
       if (el.tagName === "A") el.href = "mailto:" + S.email;

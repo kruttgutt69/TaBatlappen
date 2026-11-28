@@ -191,6 +191,89 @@
     });
   }
 
+  // ---- Bestill gavekort (manuell Vipps/faktura til Checkin er klar) ----
+  function giftForm() {
+    var endpoint = S.interestFormUrl || (S.email ? "https://formsubmit.co/ajax/" + S.email : "");
+    var price = Number((S.prices || {}).giftCard) || 0;
+    var dlg = document.createElement("dialog");
+    dlg.className = "interest";
+    dlg.setAttribute("aria-labelledby", "gave-tittel");
+    dlg.innerHTML =
+      '<form method="dialog" class="interest-close"><button class="x" aria-label="Lukk">×</button></form>' +
+      '<form class="interest-form" novalidate>' +
+      '<h2 id="gave-tittel">Bestill gavekort</h2>' +
+      '<p class="muted">Dagskurs med prøve, prøvegebyret inkludert. Gyldig i ' + esc(S.giftCardYears || 3) + ' år.</p>' +
+      '<label>Ditt navn<input name="navn" autocomplete="name" required></label>' +
+      '<label>E-post<input name="epost" type="email" autocomplete="email" required></label>' +
+      '<label>Mobil<input name="mobil" type="tel" autocomplete="tel" required></label>' +
+      '<label><span>Navn på gavekortet <span class="muted" style="font-weight:400">(den som får det)</span></span><input name="mottaker" required></label>' +
+      '<label>Antall<select name="antall">' + [1,2,3,4,5].map(function (n) { return "<option>" + n + "</option>"; }).join("") + "</select></label>" +
+      '<fieldset><legend>Betaling</legend>' +
+      '<label class="radio"><input type="radio" name="betaling" value="Vipps" checked> Vipps-forespørsel til mobilnummeret</label>' +
+      '<label class="radio"><input type="radio" name="betaling" value="Faktura på e-post"> Faktura på e-post</label>' +
+      "</fieldset>" +
+      '<label><span>Hilsen på gavekortet <span class="muted" style="font-weight:400">(valgfritt)</span></span><textarea name="hilsen" rows="2" maxlength="200"></textarea></label>' +
+      '<input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">' +
+      '<p class="total">Totalt: <strong data-total></strong></p>' +
+      '<p class="small muted">Du betaler først når du får Vipps-forespørselen eller fakturaen. Gavekortet sendes som PDF på e-post når betalingen er mottatt. Se <a href="/vilkar">salgsvilkår</a> og <a href="/personvern">personvern</a>.</p>' +
+      '<button class="btn btn-accent" type="submit">Bestill gavekort</button>' +
+      '<p class="status" role="status" aria-live="polite"></p>' +
+      "</form>";
+    document.body.appendChild(dlg);
+    var form = dlg.querySelector(".interest-form");
+    var status = dlg.querySelector(".status");
+    var submit = form.querySelector('[type="submit"]');
+    var totalEl = form.querySelector("[data-total]");
+    var parts = "label, fieldset, .small, .total, [type=submit]";
+    function total() { totalEl.textContent = kr(price * +form.antall.value); }
+    form.antall.addEventListener("change", total);
+
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-giftcard]");
+      if (!btn || S.giftCardUrl) return;
+      e.preventDefault();
+      form.reset(); total(); status.textContent = ""; status.className = "status"; submit.disabled = false;
+      form.querySelectorAll(parts).forEach(function (el) { el.hidden = false; });
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+      form.navn.focus();
+    });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (form._honey.value) return;
+      submit.disabled = true;
+      status.className = "status"; status.textContent = "Sender …";
+      var betaling = form.querySelector('input[name="betaling"]:checked').value;
+      var data = {
+        _subject: "GAVEKORT-BESTILLING: " + form.antall.value + " stk – " + form.navn.value,
+        _template: "table",
+        _captcha: "false",
+        kjoper: form.navn.value, epost: form.epost.value, mobil: form.mobil.value,
+        navn_paa_gavekort: form.mottaker.value, antall: form.antall.value,
+        totalt: kr(price * +form.antall.value), betaling: betaling,
+        hilsen: form.hilsen.value || "(ingen)"
+      };
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data)
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (String(res.success) !== "true") throw new Error(res.message || "Feil");
+        form.querySelectorAll(parts).forEach(function (el) { el.hidden = true; });
+        status.className = "status ok";
+        status.textContent = "Takk for bestillingen! Du får " +
+          (betaling === "Vipps" ? "en Vipps-forespørsel på " + data.mobil : "faktura på " + data.epost) +
+          " innen ett døgn. Gavekortet sendes på e-post når betalingen er mottatt.";
+      }).catch(function () {
+        submit.disabled = false;
+        status.className = "status err";
+        status.innerHTML = 'Noe gikk galt. Prøv igjen, eller send en e-post til <a href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a>.";
+      });
+    });
+  }
+
   // ---- Omtale ----
   function review() {
     var el = document.querySelector("[data-review]");
@@ -220,5 +303,6 @@
     review();
     menu();
     interestForm();
+    giftForm();
   });
 })();

@@ -64,6 +64,8 @@
     });
     var t = document.body.getAttribute("data-title");
     document.title = (t ? t + " – " : "") + (S.brand || "") + (t ? "" : (S.tagline ? " – " + S.tagline : ""));
+    var foot = document.querySelector(".site-footer .wrap > div");
+    if (foot) foot.insertAdjacentHTML("beforeend", ' · Foto: <a href="https://unsplash.com/photos/people-sailing-on-a-boat-under-a-blue-sky-mhworI5s4CE" target="_blank" rel="noopener">Margo Evardson / Unsplash</a>');
     var y = document.querySelector("[data-year]");
     if (y) y.textContent = new Date().getFullYear();
   }

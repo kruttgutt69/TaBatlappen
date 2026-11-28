@@ -77,7 +77,8 @@
       '<div class="date-meta">' + (c.date ? esc(fmtDate(c.date)) + " · kl. " + esc(c.start) + "–" + esc(c.end) : "Dato kommer snart") + "</div>" +
       (c.venue ? '<div class="date-meta">' + esc(c.venue) + "</div>" : "") +
       (b.interest
-        ? '<button type="button" class="btn btn-accent" data-interest="' + esc(c.city) + '" data-interest-date="' + esc(c.date || "") + '">' + b.label + "</button>"
+        ? '<button type="button" class="btn btn-accent" data-book data-city="' + esc(c.city) + '" data-date="' + esc(c.date || "") + '">Bestill plass</button>' +
+          (c.date ? "" : '<button type="button" class="link-btn small-link" data-interest="' + esc(c.city) + '" data-interest-date="">Bare meld interesse</button>')
         : '<a class="btn btn-accent" href="' + esc(b.href) + '" target="_blank" rel="noopener">' + b.label + "</a>") +
       "</article>";
   }
@@ -274,6 +275,154 @@
     });
   }
 
+  // ---- Bestill kurs (manuell Vipps/faktura til Checkin er klar) ----
+  function bookForm() {
+    var endpoint = S.interestFormUrl || (S.email ? "https://formsubmit.co/ajax/" + S.email : "");
+    var P = S.prices || {};
+    var TICKETS = [
+      { id: "course", name: "Dagskurs med prøve" },
+      { id: "student", name: "Dagskurs, student" },
+      { id: "examOnly", name: "Kun prøven" }
+    ].filter(function (t) { return P[t.id] != null; });
+    var ADDONS = [
+      { id: "feeInsurance", name: "Gebyrforsikring" },
+      { id: "flexible", name: "Fri ombooking" }
+    ].filter(function (a) { return P[a.id] != null; });
+    var cities = [];
+    (S.courses || []).forEach(function (c) { if (cities.indexOf(c.city) === -1) cities.push(c.city); });
+
+    var dlg = document.createElement("dialog");
+    dlg.className = "interest";
+    dlg.setAttribute("aria-labelledby", "bestill-tittel");
+    dlg.innerHTML =
+      '<form method="dialog" class="interest-close"><button class="x" aria-label="Lukk">×</button></form>' +
+      '<form class="interest-form" novalidate>' +
+      '<h2 id="bestill-tittel">Bestill plass</h2>' +
+      '<label>Hva vil du bestille?<select name="billett">' +
+        TICKETS.map(function (t) { return '<option value="' + t.id + '">' + esc(t.name) + " – " + kr(P[t.id]) + "</option>"; }).join("") +
+      "</select></label>" +
+      '<p class="small muted" data-student hidden>Ta med gyldig studentbevis på kursdagen.</p>' +
+      '<label>By<select name="by" required><option value="">Velg by</option>' +
+        cities.map(function (c) { return "<option>" + esc(c) + "</option>"; }).join("") +
+        '<option value="Annen by">Annen by</option></select></label>' +
+      '<label data-other hidden>Hvilken by?<input name="annenby"></label>' +
+      '<label>Dato<select name="dato"></select></label>' +
+      '<label>Antall deltakere<select name="antall">' + [1,2,3,4,5,6].map(function (n) { return "<option>" + n + "</option>"; }).join("") + "</select></label>" +
+      (ADDONS.length ? '<fieldset><legend>Tillegg <span class="muted" style="font-weight:400">(per deltaker)</span></legend>' +
+        ADDONS.map(function (a) { return '<label class="radio"><input type="checkbox" name="tillegg" value="' + a.id + '"> ' + esc(a.name) + " – " + kr(P[a.id]) + "</label>"; }).join("") +
+        "</fieldset>" : "") +
+      '<label>Navn<input name="navn" autocomplete="name" required></label>' +
+      '<label>E-post<input name="epost" type="email" autocomplete="email" required></label>' +
+      '<label>Mobil<input name="mobil" type="tel" autocomplete="tel" required></label>' +
+      '<label><span>Navn på de andre deltakerne <span class="muted" style="font-weight:400">(hvis flere)</span></span><textarea name="andre" rows="2"></textarea></label>' +
+      '<fieldset><legend>Betaling</legend>' +
+      '<label class="radio"><input type="radio" name="betaling" value="Vipps" checked> Vipps-forespørsel til mobilnummeret</label>' +
+      '<label class="radio"><input type="radio" name="betaling" value="Faktura på e-post"> Faktura på e-post</label>' +
+      "</fieldset>" +
+      '<input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">' +
+      '<p class="total">Totalt: <strong data-total></strong></p>' +
+      '<p class="small muted">Prøvegebyret til Båtførerregisteret kommer i tillegg. Du betaler først når plassen er bekreftet og du får Vipps-forespørsel eller faktura. Se <a href="/vilkar">salgsvilkår</a> og <a href="/personvern">personvern</a>.</p>' +
+      '<button class="btn btn-accent" type="submit">Send bestilling</button>' +
+      '<p class="status" role="status" aria-live="polite"></p>' +
+      "</form>";
+    document.body.appendChild(dlg);
+    var form = dlg.querySelector(".interest-form");
+    var status = dlg.querySelector(".status");
+    var submit = form.querySelector('[type="submit"]');
+    var parts = "label, fieldset, .small, .total, [type=submit]";
+
+    function dates(city) {
+      var list = upcoming().filter(function (c) { return c.city === city && c.date; });
+      form.dato.innerHTML = list.map(function (c) {
+        return '<option value="' + esc(c.date) + '">' + esc(fmtDate(c.date)) + "</option>";
+      }).join("") + '<option value="">Første ledige dato (vi bekrefter)</option>';
+    }
+    function addonSum() {
+      var sum = 0;
+      form.querySelectorAll('input[name="tillegg"]:checked').forEach(function (el) { sum += Number(P[el.value]) || 0; });
+      return sum;
+    }
+    function update() {
+      var n = +form.antall.value;
+      form.querySelector("[data-total]").textContent = kr((Number(P[form.billett.value]) + addonSum()) * n);
+      form.querySelector("[data-student]").hidden = form.billett.value !== "student";
+      var other = form.by.value === "Annen by";
+      form.querySelector("[data-other]").hidden = !other;
+      form.annenby.required = other;
+    }
+    form.addEventListener("change", function (e) {
+      if (e.target === form.by) dates(form.by.value);
+      update();
+    });
+
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-book]");
+      if (!btn) return;
+      var linkKey = btn.getAttribute("data-link");
+      if (linkKey && S[linkKey]) return;
+      e.preventDefault();
+      form.reset(); status.textContent = ""; status.className = "status"; submit.disabled = false;
+      form.querySelectorAll(parts).forEach(function (el) { el.hidden = false; });
+      var t = btn.getAttribute("data-ticket");
+      if (t && P[t] != null) form.billett.value = t;
+      var city = btn.getAttribute("data-city") || "";
+      form.by.value = city;
+      dates(city);
+      var d = btn.getAttribute("data-date");
+      if (d) form.dato.value = d;
+      update();
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+      (city ? form.navn : form.billett).focus();
+    });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (form._honey.value) return;
+      submit.disabled = true;
+      status.className = "status"; status.textContent = "Sender …";
+      var n = +form.antall.value;
+      var by = form.by.value === "Annen by" ? form.annenby.value + " (annen by)" : form.by.value;
+      var ticket = TICKETS.filter(function (t) { return t.id === form.billett.value; })[0];
+      var addons = [];
+      form.querySelectorAll('input[name="tillegg"]:checked').forEach(function (el) {
+        addons.push(ADDONS.filter(function (a) { return a.id === el.value; })[0].name);
+      });
+      var betaling = form.querySelector('input[name="betaling"]:checked').value;
+      var data = {
+        _subject: "BESTILLING: " + ticket.name + " – " + by + " – " + n + " stk – " + form.navn.value,
+        _template: "table",
+        _captcha: "false",
+        billett: ticket.name + " (" + kr(P[ticket.id]) + ")",
+        by: by,
+        dato: form.dato.value ? fmtDate(form.dato.value) : "Første ledige (må bekreftes)",
+        antall: n,
+        tillegg: addons.length ? addons.join(", ") : "ingen",
+        totalt: kr((Number(P[ticket.id]) + addonSum()) * n),
+        navn: form.navn.value, epost: form.epost.value, mobil: form.mobil.value,
+        andre_deltakere: form.andre.value || "-",
+        betaling: betaling
+      };
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data)
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (String(res.success) !== "true") throw new Error(res.message || "Feil");
+        form.querySelectorAll(parts).forEach(function (el) { el.hidden = true; });
+        status.className = "status ok";
+        status.textContent = "Takk, bestillingen er mottatt! " +
+          (form.dato.value ? "Vi bekrefter plassen innen ett døgn" : "Vi tar kontakt når datoen i " + by + " er klar") +
+          ", og sender " + (betaling === "Vipps" ? "Vipps-forespørsel til " + data.mobil : "faktura til " + data.epost) + ".";
+      }).catch(function () {
+        submit.disabled = false;
+        status.className = "status err";
+        status.innerHTML = 'Noe gikk galt. Prøv igjen, eller send en e-post til <a href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a>.";
+      });
+    });
+  }
+
   // ---- Omtale ----
   function review() {
     var el = document.querySelector("[data-review]");
@@ -304,5 +453,6 @@
     menu();
     interestForm();
     giftForm();
+    bookForm();
   });
 })();

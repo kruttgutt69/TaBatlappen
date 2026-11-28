@@ -175,3 +175,5 @@ dialog.interest h2 { font-size: 26px; margin: 0 0 6px; }
 .interest-form label.radio input { width: 18px; height: 18px; accent-color: var(--accent-ink); }
 .interest-form .total { font-size: 18px; }
 dialog.interest { max-height: calc(100vh - 32px); overflow-y: auto; }
+.small-link { font-size: 14px; color: var(--muted); align-self: center; margin-top: 4px; }
+.interest-form label[data-other][hidden], .interest-form [data-student][hidden] { display: none; }

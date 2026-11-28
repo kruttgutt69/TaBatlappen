@@ -22,7 +22,7 @@ window.SITE = {
     examOnly: 699,       // Kun prøven
     feeInsurance: 499,  // Gebyrforsikring
     flexible: 499,       // Fri ombooking
-    giftCard: 1999,      // Gavekort
+    giftCard: 2939,      // Gavekort
     business: 1499       // Bedriftskurs per deltaker, "fra"
   },
   businessMinPeople: 10,

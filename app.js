@@ -40,6 +40,8 @@
     document.querySelectorAll("[data-brand]").forEach(function (el) { el.textContent = S.brand || ""; });
     document.querySelectorAll("[data-company]").forEach(function (el) { el.textContent = S.company || ""; });
     document.querySelectorAll("[data-orgnr]").forEach(function (el) { el.textContent = S.orgnr || ""; });
+    document.querySelectorAll("[data-owner]").forEach(function (el) { el.textContent = S.owner || ""; });
+    document.querySelectorAll("[data-address]").forEach(function (el) { el.textContent = S.address || "adresse oppgis på forespørsel"; });
     document.querySelectorAll("[data-orgnr-wrap]").forEach(function (el) { if (!S.orgnr) el.style.display = "none"; });
     document.querySelectorAll("[data-email]").forEach(function (el) {
       el.textContent = S.email || "";

@@ -20,11 +20,10 @@ window.SITE = {
     course: 1999,        // Dagskurs med prøve
     student: 1799,       // Dagskurs for studenter
     examOnly: 699,       // Kun prøven
-    practicePack: null,  // Øvingspakke (kart, passer, linjal)
-    feeInsurance: null,  // Gebyrforsikring
-    flexible: null,      // Fri ombooking
-    giftCard: null,      // Gavekort
-    business: null       // Bedriftskurs per deltaker, "fra"
+    feeInsurance: 499,  // Gebyrforsikring
+    flexible: 499,       // Fri ombooking
+    giftCard: 1999,      // Gavekort
+    business: 1499       // Bedriftskurs per deltaker, "fra"
   },
   businessMinPeople: 10,
   giftCardYears: 3,

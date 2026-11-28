@@ -40,7 +40,7 @@ I `config.js`, under `courses`, legg til en linje per kurs:
 ## Koble til Checkin (bestilling og betaling)
 
 1. Lag konto på checkin.no og koble til firmaet.
-2. Lag ett arrangement per kursdato (eller ett arrangement med flere datoer). Legg inn billettyper for ordinær og student, og tilleggene (øvingspakke, gebyrforsikring, fri ombooking).
+2. Lag ett arrangement per kursdato (eller ett arrangement med flere datoer). Legg inn billettyper for ordinær og student, og tilleggene (gebyrforsikring, fri ombooking).
 3. Kopier påmeldingslenken og lim den inn som `bookingUrl` på riktig kurs i `config.js`.
 4. Lag også et arrangement for gavekort og for «kun prøven», og lim lenkene inn i `giftCardUrl` og `examOnlyUrl`.
 

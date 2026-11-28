@@ -147,3 +147,23 @@ h2 { font-size: clamp(28px, 4vw, 38px); margin: 0 0 10px; }
 .site-footer a { color: #9FB6C7; }
 .site-footer a:hover { color: #fff; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+
+/* Meld interesse */
+dialog.interest { border: 0; border-radius: var(--radius); padding: 28px; width: min(440px, calc(100% - 32px)); color: var(--navy); box-shadow: 0 20px 60px rgba(7, 29, 44, .35); }
+dialog.interest::backdrop { background: rgba(7, 29, 44, .6); }
+dialog.interest h2 { font-size: 26px; margin: 0 0 6px; }
+.interest-close { position: absolute; top: 10px; right: 12px; margin: 0; }
+.interest-close .x { background: none; border: 0; font-size: 28px; line-height: 1; cursor: pointer; color: var(--muted); padding: 4px 8px; }
+.interest-form { display: flex; flex-direction: column; gap: 14px; }
+.interest-form p { margin: 0; }
+.interest-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: 15px; }
+.interest-form label[hidden], .interest-form [hidden] { display: none; }
+.interest-form input { padding: 12px 14px; font-size: 16px; border: 1.5px solid #B9CCDA; border-radius: 10px; font-family: inherit; font-weight: 400; }
+.interest-form input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+.interest-form .small { font-size: 13px; }
+.interest-form .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+.status:empty { display: none; }
+.status.ok { color: #166534; font-weight: 600; font-size: 17px; }
+.status.err { color: #B91C1C; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--navy); text-decoration: underline; cursor: pointer; }
+.link-btn:hover { color: var(--accent-ink); }

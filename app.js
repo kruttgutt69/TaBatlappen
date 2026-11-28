@@ -32,8 +32,7 @@
   }
   function bookingLink(c) {
     if (c.bookingUrl && c.date) return { href: c.bookingUrl, label: "Book plass", ext: true };
-    var subj = encodeURIComponent("Interesse: kurs i " + c.city + (c.date ? " " + c.date : ""));
-    return { href: "mailto:" + (S.email || "") + "?subject=" + subj, label: "Meld interesse", ext: false };
+    return { interest: true, label: "Meld interesse" };
   }
 
   // ---- Navn, kontakt og priser inn i sidene ----
@@ -77,7 +76,9 @@
       '<h3 class="date-city">' + esc(c.city) + "</h3>" +
       '<div class="date-meta">' + (c.date ? esc(fmtDate(c.date)) + " · kl. " + esc(c.start) + "–" + esc(c.end) : "Dato kommer snart") + "</div>" +
       (c.venue ? '<div class="date-meta">' + esc(c.venue) + "</div>" : "") +
-      '<a class="btn btn-accent" href="' + esc(b.href) + '"' + (b.ext ? ' target="_blank" rel="noopener"' : "") + ">" + b.label + "</a>" +
+      (b.interest
+        ? '<button type="button" class="btn btn-accent" data-interest="' + esc(c.city) + '" data-interest-date="' + esc(c.date || "") + '">' + b.label + "</button>"
+        : '<a class="btn btn-accent" href="' + esc(b.href) + '" target="_blank" rel="noopener">' + b.label + "</a>") +
       "</article>";
   }
 
@@ -109,9 +110,85 @@
       });
       if (limit) list = list.slice(0, limit);
       listEl.innerHTML = list.length ? list.map(card).join("") :
-        '<p class="empty">Ingen kurs funnet her ennå. <a href="mailto:' + esc(S.email) + '">Send oss en e-post</a>, så gir vi beskjed når vi kommer til din by.</p>';
+        '<p class="empty">Ingen kurs funnet her ennå. <button type="button" class="link-btn" data-interest="">Meld interesse</button>, så gir vi beskjed når vi kommer til din by.</p>';
     }
     render();
+  }
+
+  // ---- Meld interesse-skjema ----
+  function interestForm() {
+    var endpoint = S.interestFormUrl || (S.email ? "https://formsubmit.co/ajax/" + S.email : "");
+    var dlg = document.createElement("dialog");
+    dlg.className = "interest";
+    dlg.setAttribute("aria-labelledby", "interesse-tittel");
+    dlg.innerHTML =
+      '<form method="dialog" class="interest-close"><button class="x" aria-label="Lukk">×</button></form>' +
+      '<form class="interest-form" novalidate>' +
+      '<h2 id="interesse-tittel">Meld interesse</h2>' +
+      '<p class="muted" data-interest-lead>Legg igjen kontaktinfo, så sier vi fra når det er ledige plasser.</p>' +
+      '<label>By<input name="by" autocomplete="address-level2" required></label>' +
+      '<label>Navn<input name="navn" autocomplete="name" required></label>' +
+      '<label>E-post<input name="epost" type="email" autocomplete="email" required></label>' +
+      '<label><span>Mobil <span class="muted" style="font-weight:400">(valgfritt)</span></span><input name="mobil" type="tel" autocomplete="tel"></label>' +
+      '<input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">' +
+      '<p class="small muted">Vi bruker opplysningene bare til å gi deg beskjed om kurs. Se <a href="/personvern">personvern</a>.</p>' +
+      '<button class="btn btn-accent" type="submit">Send</button>' +
+      '<p class="status" role="status" aria-live="polite"></p>' +
+      "</form>";
+    document.body.appendChild(dlg);
+    var form = dlg.querySelector(".interest-form");
+    var status = dlg.querySelector(".status");
+    var submit = form.querySelector('[type="submit"]');
+    var dateVal = "";
+
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-interest]");
+      if (!btn) return;
+      e.preventDefault();
+      form.reset(); status.textContent = ""; status.className = "status";
+      form.hidden = false; submit.disabled = false;
+      var city = btn.getAttribute("data-interest") || "";
+      dateVal = btn.getAttribute("data-interest-date") || "";
+      form.by.value = city;
+      dlg.querySelector("[data-interest-lead]").textContent = city
+        ? "Legg igjen kontaktinfo, så sier vi fra når det er ledige plasser i " + city + "."
+        : "Hvilken by vil du ta kurset i? Vi sier fra når vi kommer dit.";
+      if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+      (city ? form.navn : form.by).focus();
+    });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!form.checkValidity()) { form.reportValidity(); return; }
+      if (form._honey.value) return;
+      submit.disabled = true;
+      status.className = "status"; status.textContent = "Sender …";
+      var data = {
+        _subject: "Interesse: kurs i " + form.by.value + (dateVal ? " " + dateVal : ""),
+        _template: "table",
+        _captcha: "false",
+        by: form.by.value, navn: form.navn.value, epost: form.epost.value,
+        mobil: form.mobil.value, dato: dateVal || "ikke valgt", side: location.pathname
+      };
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data)
+      }).then(function (r) { return r.json(); }).then(function (res) {
+        if (String(res.success) !== "true") throw new Error(res.message || "Feil");
+        form.querySelectorAll("label, .small, [type=submit]").forEach(function (el) { el.hidden = true; });
+        status.className = "status ok";
+        status.textContent = "Takk! Vi gir deg beskjed på " + data.epost + ".";
+      }).catch(function () {
+        submit.disabled = false;
+        status.className = "status err";
+        status.innerHTML = 'Noe gikk galt. Prøv igjen, eller send en e-post til <a href="mailto:' + esc(S.email) + '">' + esc(S.email) + "</a>.";
+      });
+    });
+    dlg.addEventListener("close", function () {
+      form.querySelectorAll("label, .small, [type=submit]").forEach(function (el) { el.hidden = false; });
+    });
   }
 
   // ---- Omtale ----
@@ -142,5 +219,6 @@
     document.querySelectorAll("[data-courses]").forEach(courseList);
     review();
     menu();
+    interestForm();
   });
 })();

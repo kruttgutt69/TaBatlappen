@@ -12,6 +12,9 @@ window.SITE = {
   email: "edvardsandersen@gmail.com",
   phone: "",                     // f.eks. "+47 400 00 000" (tomt = skjules)
 
+  // Hvor "Meld interesse"-skjemaet sendes. Tomt = FormSubmit til e-posten over.
+  interestFormUrl: "",
+
   // ---- Priser i kroner (null = vises som [PRIS]) ----
   prices: {
     course: 1999,        // Dagskurs med prøve

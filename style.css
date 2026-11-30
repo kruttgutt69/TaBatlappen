@@ -245,3 +245,12 @@ html { scroll-padding-top: 90px; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Bysider */
+.crumbs { font-size: 14px; color: #2E4A5E; margin-bottom: 10px; }
+.crumbs a { color: inherit; }
+.price-small { font-family: var(--head); font-size: 30px; font-weight: 700; margin: 6px 0 4px; }
+.box .btn { margin-top: 8px; }
+.city-links { margin-top: 8px; }
+.city-links .chip { text-decoration: none; display: inline-block; }
+.small { font-size: 14px; }

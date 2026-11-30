@@ -89,6 +89,7 @@
 
   function courseList(root) {
     var limit = +root.getAttribute("data-limit") || 0;
+    var onlyCity = root.getAttribute("data-city") || "";
     var listEl = root.querySelector("[data-list]");
     var chips = root.querySelector("[data-regions]");
     var search = root.querySelector("[data-search]");
@@ -110,12 +111,15 @@
 
     function render() {
       var list = upcoming().filter(function (c) {
-        return (state.region === "Alle" || c.region === state.region) &&
+        return (!onlyCity || c.city === onlyCity) &&
+          (state.region === "Alle" || c.region === state.region) &&
           (!state.q || c.city.toLowerCase().indexOf(state.q) !== -1 || c.region.toLowerCase().indexOf(state.q) !== -1);
       });
       if (limit) list = list.slice(0, limit);
       listEl.innerHTML = list.length ? list.map(card).join("") :
-        '<p class="empty">Ingen kurs funnet her ennå. <button type="button" class="link-btn" data-interest="">Meld interesse</button>, så gir vi beskjed når vi kommer til din by.</p>';
+        (onlyCity
+          ? '<p class="empty">Det er ikke lagt ut datoer i ' + esc(onlyCity) + ' ennå. <button type="button" class="link-btn" data-interest="' + esc(onlyCity) + '">Meld interesse</button>, så gir vi beskjed så snart de er klare.</p>'
+          : '<p class="empty">Ingen kurs funnet her ennå. <button type="button" class="link-btn" data-interest="">Meld interesse</button>, så gir vi beskjed når vi kommer til din by.</p>');
     }
     render();
   }

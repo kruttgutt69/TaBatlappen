@@ -374,6 +374,10 @@
       var t = btn.getAttribute("data-ticket");
       if (t && P[t] != null) form.billett.value = t;
       var city = btn.getAttribute("data-city") || "";
+      if (city && !Array.prototype.some.call(form.by.options, function (o) { return o.value === city; })) {
+        var opt = document.createElement("option"); opt.textContent = city;
+        form.by.insertBefore(opt, form.by.querySelector('option[value="Annen by"]'));
+      }
       form.by.value = city;
       dates(city);
       var d = btn.getAttribute("data-date");

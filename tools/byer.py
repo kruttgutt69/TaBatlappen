@@ -16,14 +16,54 @@ PRICE = {"course": 1999, "student": 1799, "examOnly": 699}
 
 # by, slug, landsdel, farvann/område (brukes i teksten), nabobyer/områder kunder kommer fra
 BYER = [
-    ("Oslo", "oslo", "Østlandet", "Oslofjorden", "Bærum, Asker, Lillestrøm og resten av Oslo-området"),
-    ("Fredrikstad", "fredrikstad", "Østlandet", "Hvaler og ytre Oslofjord", "Sarpsborg, Hvaler, Halden og Moss"),
-    ("Bergen", "bergen", "Vestlandet", "skjærgården rundt Bergen", "Askøy, Sotra, Os og Nordhordland"),
-    ("Stavanger", "stavanger", "Vestlandet", "Boknafjorden og Ryfylke", "Sandnes, Sola, Randaberg og Jæren"),
-    ("Kristiansand", "kristiansand", "Sørlandet", "Sørlandsskjærgården", "Vennesla, Lillesand, Søgne og Mandal"),
-    ("Trondheim", "trondheim", "Trøndelag", "Trondheimsfjorden", "Malvik, Stjørdal, Melhus og Orkland"),
+    # Nord-Norge
     ("Tromsø", "tromso", "Nord-Norge", "fjordene og sundene rundt Tromsø", "Balsfjord, Karlsøy og Senja"),
     ("Bodø", "bodo", "Nord-Norge", "Saltenfjorden og skjærgården i Salten", "Fauske, Saltdal og Steigen"),
+    ("Harstad", "harstad", "Nord-Norge", "Vågsfjorden og farvannet rundt Hinnøya", "Kvæfjord, Tjeldsund, Ibestad og Evenes"),
+    ("Narvik", "narvik", "Nord-Norge", "Ofotfjorden", "Evenes, Gratangen og Ballangen-området"),
+    ("Alta", "alta", "Nord-Norge", "Altafjorden", "Loppa, Kvænangen og Kautokeino"),
+    ("Hammerfest", "hammerfest", "Nord-Norge", "farvannet rundt Kvaløya og Sørøya", "Måsøy, Hasvik og Porsanger"),
+    ("Kirkenes", "kirkenes", "Nord-Norge", "Bøkfjorden og Varangerfjorden", "resten av Sør-Varanger, Vadsø og Nesseby"),
+    ("Vadsø", "vadso", "Nord-Norge", "Varangerfjorden", "Vardø, Nesseby og Båtsfjord"),
+    ("Finnsnes", "finnsnes", "Nord-Norge", "Gisundet og farvannet mot Senja", "Senja, Sørreisa, Dyrøy og Bardu"),
+    ("Sortland", "sortland", "Nord-Norge", "Sortlandssundet og Vesterålen", "Hadsel, Øksnes, Bø og Andøy"),
+    ("Svolvær", "svolvaer", "Nord-Norge", "farvannet i Lofoten", "resten av Vågan, Vestvågøy og Hadsel"),
+    ("Leknes", "leknes", "Nord-Norge", "farvannet i Lofoten", "resten av Vestvågøy, Flakstad, Moskenes og Vågan"),
+    ("Mo i Rana", "mo-i-rana", "Nord-Norge", "Ranfjorden", "Hemnes, Nesna og Lurøy"),
+    ("Mosjøen", "mosjoen", "Nord-Norge", "Vefsnfjorden", "resten av Vefsn, Leirfjord, Grane og Hattfjelldal"),
+    ("Sandnessjøen", "sandnessjoen", "Nord-Norge", "Helgelandskysten", "Alstahaug, Leirfjord, Herøy og Dønna"),
+    ("Brønnøysund", "bronnoysund", "Nord-Norge", "Helgelandskysten", "Brønnøy, Vega, Sømna og Vevelstad"),
+    # Trøndelag
+    ("Trondheim", "trondheim", "Trøndelag", "Trondheimsfjorden", "Malvik, Stjørdal, Melhus og Orkland"),
+    ("Steinkjer", "steinkjer", "Trøndelag", "Beitstadfjorden og indre Trondheimsfjord", "Inderøy, Snåsa og Namsos"),
+    ("Levanger", "levanger", "Trøndelag", "Trondheimsfjorden", "Verdal, Stjørdal og Frosta"),
+    ("Namsos", "namsos", "Trøndelag", "Namsenfjorden og Namdalskysten", "Overhalla, Flatanger og Nærøysund"),
+    # Vestlandet
+    ("Bergen", "bergen", "Vestlandet", "skjærgården rundt Bergen", "Askøy, Sotra, Os og Nordhordland"),
+    ("Stavanger", "stavanger", "Vestlandet", "Boknafjorden og Ryfylke", "Sandnes, Sola, Randaberg og Jæren"),
+    ("Haugesund", "haugesund", "Vestlandet", "Karmsundet", "Karmøy, Tysvær og Bokn"),
+    ("Stord", "stord", "Vestlandet", "Sunnhordland og Hardangerfjorden", "Fitjar, Bømlo og Kvinnherad"),
+    ("Førde", "forde", "Vestlandet", "Førdefjorden", "resten av Sunnfjord, Askvoll og Fjaler"),
+    ("Florø", "floro", "Vestlandet", "kysten av Kinn og Sunnfjord", "resten av Kinn, Bremanger og Askvoll"),
+    ("Ålesund", "alesund", "Vestlandet", "skjærgården rundt Ålesund", "Sula, Giske, Haram og Sykkylven"),
+    ("Molde", "molde", "Vestlandet", "Romsdalsfjorden", "Aukra, Hustadvika og Vestnes"),
+    ("Kristiansund", "kristiansund", "Vestlandet", "farvannet på Nordmøre", "Averøy, Tingvoll og Smøla"),
+    # Sørlandet
+    ("Kristiansand", "kristiansand", "Sørlandet", "Sørlandsskjærgården", "Vennesla, Lillesand, Søgne og Mandal"),
+    ("Arendal", "arendal", "Sørlandet", "Arendal-skjærgården og Tromøysundet", "Grimstad, Froland og Tvedestrand"),
+    ("Mandal", "mandal", "Sørlandet", "kysten av Lindesnes", "resten av Lindesnes, Farsund og Lyngdal"),
+    # Østlandet
+    ("Oslo", "oslo", "Østlandet", "Oslofjorden", "Bærum, Asker, Lillestrøm og resten av Oslo-området"),
+    ("Fredrikstad", "fredrikstad", "Østlandet", "Hvaler og ytre Oslofjord", "Sarpsborg, Hvaler, Halden og Moss"),
+    ("Moss", "moss", "Østlandet", "Mossesundet og Oslofjorden", "Råde, Vestby og Våler"),
+    ("Halden", "halden", "Østlandet", "Iddefjorden og Hvaler-skjærgården", "Aremark, Sarpsborg og Hvaler"),
+    ("Drammen", "drammen", "Østlandet", "Drammensfjorden", "Lier, Øvre Eiker og Holmestrand"),
+    ("Tønsberg", "tonsberg", "Østlandet", "Tønsbergfjorden og skjærgården i Færder", "Færder, Horten og Sandefjord"),
+    ("Sandefjord", "sandefjord", "Østlandet", "Sandefjordsfjorden", "Larvik, Tønsberg og Færder"),
+    ("Larvik", "larvik", "Østlandet", "Larviksfjorden", "Sandefjord, Porsgrunn og Kragerø"),
+    ("Porsgrunn", "porsgrunn", "Østlandet", "Frierfjorden og Langesundsfjorden", "Skien, Bamble og Siljan"),
+    ("Kragerø", "kragero", "Østlandet", "Kragerø-skjærgården", "Bamble, Drangedal og Risør"),
+    ("Hamar", "hamar", "Østlandet", "Mjøsa", "Stange, Ringsaker og Løten"),
 ]
 
 LOGO = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#FF8A3D" stroke-width="2" aria-hidden="true"><path d="M2 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M2 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M12 3v9M8 8l4-5 4 5"/></svg>'
@@ -56,7 +96,8 @@ def page(city, slug, region, area, around):
     desc = (f"Båtførerkurs i {city} med båtførerprøven samme dag. Dagskurs med instruktør, "
             f"kartøving og prøve – {PRICE['course']:,} kr. Kursgaranti hvis du ikke består.").replace(",", " ")
     faqs = faq(city, area)
-    others = [b for b in BYER if b[0] != city]
+    prep = "på" if area == "Mjøsa" else "i"
+    others = [b for b in BYER if b[0] != city and b[2] == region]
 
     ld = [
         {
@@ -169,7 +210,7 @@ def page(city, slug, region, area, around):
 
 <section class="section white"><div class="wrap narrow prose">
 <h2>Båtførerbevis i {e(city)}</h2>
-<p>Skal du ut i {e(area)} med en båt over 8 meter eller med motor på 25 hk eller mer, må du ha båtførerbevis hvis du er født i 1980 eller senere. Beviset gir deg rett til å føre fritidsbåt inntil 15 meter. Mange forsikringsselskaper gir også lavere pris på båtforsikringen når du har beviset.</p>
+<p>Skal du ut {e(prep)} {e(area)} med en båt over 8 meter eller med motor på 25 hk eller mer, må du ha båtførerbevis hvis du er født i 1980 eller senere. Beviset gir deg rett til å føre fritidsbåt inntil 15 meter. Mange forsikringsselskaper gir også lavere pris på båtforsikringen når du har beviset.</p>
 <p>På kurset i {e(city)} går vi gjennom alt du trenger til prøven, og du øver på de samme typene kartoppgaver som du får på prøven. Du trenger ingen forkunnskaper.</p>
 <p class="muted small">Kilde: <a href="https://www.sdir.no/fritidsbat/sertifikater/batforerbevis/" target="_blank" rel="noopener">Sjøfartsdirektoratet</a></p>
 </div></section>
@@ -180,8 +221,9 @@ def page(city, slug, region, area, around):
 </div></section>
 
 <section class="section white"><div class="wrap">
-<h2>Båtførerkurs i andre byer</h2>
+<h2>Båtførerkurs i andre byer i {e(region)}</h2>
 <div class="chips city-links">{other_html}</div>
+<p class="note"><a href="/kurs#byer">Se alle byene vi har kurs i</a></p>
 </div></section>
 
 <section class="section dark cta">
@@ -219,13 +261,17 @@ def main():
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
 
     # Lenkeliste til byene (limes inn på kurs- og forsiden mellom markørene)
-    links = " ".join(f'<a class="chip" href="/batforerkurs-{s}">{e(c)}</a>' for c, s, *_ in BYER)
+    regions = ["Nord-Norge", "Trøndelag", "Vestlandet", "Sørlandet", "Østlandet"]
+    links = "".join(
+        f'<div class="city-group"><p class="city-region">{r}</p><div class="chips city-links">'
+        + " ".join(f'<a class="chip" href="/batforerkurs-{s}">{e(c)}</a>' for c, s, reg, *_ in BYER if reg == r)
+        + "</div></div>" for r in regions)
     for name in ("kurs.html", "index.html"):
         p = os.path.join(root, name)
         s = open(p, encoding="utf-8").read()
         a, b = "<!-- byer:start -->", "<!-- byer:slutt -->"
         if a in s and b in s:
-            s = s[:s.index(a) + len(a)] + f'\n<p class="muted small">Båtførerkurs i:</p>\n<div class="chips city-links">{links}</div>\n' + s[s.index(b):]
+            s = s[:s.index(a) + len(a)] + f'\n<div class="city-index" id="byer"><h3>Båtførerkurs i din by</h3>{links}</div>\n' + s[s.index(b):]
             open(p, "w", encoding="utf-8").write(s)
     print(f"Laget {len(BYER)} bysider, sitemap.xml og robots.txt")
 

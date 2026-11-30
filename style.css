@@ -254,3 +254,7 @@ html { scroll-padding-top: 90px; }
 .city-links { margin-top: 8px; }
 .city-links .chip { text-decoration: none; display: inline-block; }
 .small { font-size: 14px; }
+.city-index { margin-top: 36px; }
+.city-index h3 { margin: 0 0 8px; }
+.city-group { margin-top: 14px; }
+.city-region { margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
